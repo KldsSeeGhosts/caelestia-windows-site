@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caelestia for Windows</title>
-<meta name="description" content="Caelestia, the Hyprland desktop shell, ported to Windows 11: a new bar, launcher, dashboard, notifications and window tiling, coloured by your wallpaper.">
+<meta name="description" content="The Caelestia desktop on Windows 11: a bar, launcher, dashboard, notifications and tiling, coloured by your wallpaper.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1b1b24">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%231b1b24'/%3E%3Cpath fill='%23b8c3ff' d='M16 4.5l2.1 6.6a4 4 0 0 0 2.7 2.7L27.5 16l-6.7 2.1a4 4 0 0 0-2.7 2.7L16 27.5l-2.1-6.7a4 4 0 0 0-2.7-2.7L4.5 16l6.7-2.2a4 4 0 0 0 2.7-2.7z'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Caelestia for Windows">
-<meta property="og:description" content="Caelestia, the Hyprland desktop shell, ported to Windows 11: a new bar, launcher, dashboard, notifications and window tiling, coloured by your wallpaper.">
+<meta property="og:description" content="The Caelestia desktop on Windows 11: a bar, launcher, dashboard, notifications and tiling, coloured by your wallpaper.">
 <meta property="og:image" content="https://kldsseeghosts.github.io/caelestia-windows/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Caelestia wordmark among bold rounded shapes.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Caelestia for Windows">
-<meta name="twitter:description" content="Caelestia, the Hyprland desktop shell, ported to Windows 11: a new bar, launcher, dashboard, notifications and window tiling, coloured by your wallpaper.">
+<meta name="twitter:description" content="The Caelestia desktop on Windows 11: a bar, launcher, dashboard, notifications and tiling, coloured by your wallpaper.">
 <meta name="twitter:image" content="https://kldsseeghosts.github.io/caelestia-windows/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,7 +179,7 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
 .flood-p .cap,.flood-t .cap{font-weight:350}
 /* Each scene is numbered like a workspace, small and wide above its heading. */
 @media (min-height:700px),(max-width:999px){
-  .title[data-k]::before{content:attr(data-k);display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;font-weight:600;font-stretch:125%;letter-spacing:.18em;line-height:1;color:var(--primary)}
+  .title[data-k]::before{content:attr(data-k);display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;font-weight:600;font-stretch:125%;letter-spacing:.18em;line-height:1;color:var(--primary);width:max-content;padding:9px 15px 8px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor}
   .flood-p .title[data-k]::before,.flood-t .title[data-k]::before{color:var(--fg2)}
 }
 
@@ -283,7 +283,7 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
   --m-q:oklch(.85 .09 calc(var(--mh) + 130));--m-s:oklch(.83 .1 calc(var(--mh) + 290));--m-u:oklch(.83 .09 calc(var(--mh) + 205));
   --m-spring:cubic-bezier(.3,1.1,.3,1)}
 .mini p{margin:0}
-.m-bar{position:absolute;left:0;top:0;bottom:0;width:5.4cqw;display:flex;flex-direction:column;align-items:center;gap:1.3cqw;padding:1.7cqw 0 1.5cqw}
+.m-bar{position:absolute;left:0;top:0;bottom:0;width:5.4cqw;display:flex;flex-direction:column;align-items:center;gap:1.05cqw;padding:1.5cqw 0 1.4cqw}
 /* Lit when the edge map points at the bar. */
 .m-bar::after{content:"";position:absolute;inset:.7cqw .45cqw;border-radius:3cqw;box-shadow:0 0 0 .3cqw var(--m-p);opacity:0;scale:.92;transition:opacity .35s,scale .6s var(--spring-fast)}
 .mini.bar-lit .m-bar::after{opacity:1;scale:1}
@@ -292,7 +292,26 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
 .m-ws b{width:.85cqw;height:.85cqw;border-radius:50%;background:var(--m-dim)}
 .m-ws i{position:absolute;left:50%;top:.55cqw;width:1.35cqw;height:1.75cqw;margin-left:-.675cqw;border-radius:9cqw;background:var(--m-p);
   transform:translateY(calc((var(--ws,1) - 1) * 1.8cqw));transition:transform .6s var(--spring-fast)}
-.m-tray{margin-top:auto;display:flex;flex-direction:column;gap:.75cqw}
+.m-apps{display:flex;flex-direction:column;align-items:center;gap:.6cqw;padding:.6cqw;border-radius:9cqw;background:var(--m-surf)}
+.m-apps i{width:1.75cqw;height:1.75cqw;border-radius:.55cqw;background:var(--c);opacity:.62}
+.m-apps i.on{opacity:1;box-shadow:0 0 0 .22cqw var(--m-shell),0 0 0 .4cqw var(--m-p)}
+.m-act{display:flex;flex-direction:column;align-items:center;gap:.55cqw;font-size:1.05cqw;font-weight:550;color:var(--m-ink2);letter-spacing:.02em}
+.m-act b{width:1.05cqw;height:1.05cqw;border-radius:.3cqw;background:var(--m-p)}
+.m-act span{writing-mode:vertical-rl;rotate:180deg}
+.m-sys{margin-top:auto;display:flex;flex-direction:column;gap:.55cqw}
+.m-sys i{width:1.15cqw;height:1.15cqw;border-radius:.32cqw;background:var(--c);opacity:.85}
+/* Hovering the active window in the bar shows a live preview of it. */
+.m-prev{position:absolute;left:6.3cqw;top:20cqw;z-index:3;width:21cqw;padding:1cqw;border-radius:1.5cqw;background:var(--m-surf);
+  box-shadow:0 1.2cqw 3cqw -1cqw rgb(0 0 0 / .55),inset 0 0 0 .12cqw color-mix(in oklch,var(--m-ink) 10%,transparent);
+  opacity:0;translate:-1.2cqw 0;scale:.94;transform-origin:0 30%;pointer-events:none;transition:opacity .35s,translate .6s var(--m-spring),scale .6s var(--m-spring)}
+.m-prev .tb{display:flex;align-items:center;gap:.6cqw;font-size:1.15cqw;color:var(--m-ink2)}
+.m-prev .tb b{width:.8cqw;height:.8cqw;border-radius:50%;background:var(--c)}
+.m-prev .pv{display:flex;flex-direction:column;gap:.55cqw;margin-top:.8cqw;padding:1cqw;border-radius:.9cqw;background:var(--m-shell)}
+.m-prev .pv i{width:var(--w);height:.42cqw;border-radius:9cqw;background:var(--c);opacity:.85}
+.mini.bar-lit .m-prev{opacity:1;translate:0 0;scale:1}
+.hero .m-prev{animation:mprev 12s var(--out) 4s infinite}
+@keyframes mprev{0%,58%{opacity:0;translate:-1.2cqw 0;scale:.94}64%,90%{opacity:1;translate:0 0;scale:1}96%,100%{opacity:0;translate:-1.2cqw 0;scale:.94}}
+.m-tray{display:flex;flex-direction:column;gap:.75cqw}
 .m-tray b{width:.8cqw;height:.8cqw;border-radius:50%;background:var(--m-ink2)}
 .m-clock{display:flex;flex-direction:column;align-items:center;font-size:1.4cqw;font-weight:550;line-height:1.1;font-variant-numeric:tabular-nums}
 .m-pow{width:1.7cqw;height:1.7cqw;border-radius:50%;border:.28cqw solid var(--m-t);flex:none}
@@ -470,7 +489,6 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
 .emap .h{grid-area:h;align-self:start;display:flex;flex-direction:column;gap:2cqh;padding-right:2cqw}
 .edges .title{font-size:clamp(30px,min(3.6cqw,6.6cqh),62px)}
 .run .title,.tiling .title{font-size:clamp(36px,min(4.8cqw,8.6cqh),90px)}
-.install .title{font-size:clamp(34px,min(4.4cqw,7.6cqh),84px)}
 .build .title{font-size:clamp(34px,min(4.6cqw,8cqh),84px)}
 .escreen{grid-area:s;position:relative;width:min(48cqw,calc((100cqh - 10cqh - 230px) * 1.778));aspect-ratio:16/9;border-radius:clamp(14px,1.5cqw,26px);
   box-shadow:0 3cqh 8cqh -3cqh oklch(.35 .09 calc(var(--h) + 60) / .7);opacity:0;scale:.92;transition:opacity .6s .2s,scale 1.2s var(--spring) .2s}
@@ -486,8 +504,31 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
 .el-l{grid-area:l;justify-self:end;align-self:center;text-align:right;margin-right:1.4cqw}
 .er{grid-area:r;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));align-items:center;justify-items:start;margin-left:1.4cqw}
 
-/* Tiling: the four windows are real buttons, laid out by the same rules the tiler uses. */
-.tiling .lead{width:30cqw}
+/* Tiling: a card like the one in Nexus turns the tiler on and picks its layout. The windows are real
+   buttons, placed by the same rules as the native tiler, with its gaps and its focus border. */
+.tiling .lead{width:31cqw}
+.tiling .cap{max-width:24em}
+.tnx{display:flex;flex-direction:column;gap:3px;width:100%;max-width:470px;padding:6px;border-radius:26px;background:color-mix(in oklch,var(--ink) 6%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 9%,transparent)}
+.tnx-h{display:flex;align-items:center;gap:8px;padding:8px 12px 5px;font-size:13px;font-weight:550;letter-spacing:.03em;color:var(--ink-3)}
+.tnx-h svg{width:14px;height:14px;fill:var(--primary)}
+.tnx-r{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;min-height:58px;padding:8px 8px 8px 16px;border-radius:20px;background:color-mix(in oklch,var(--ink) 4%,transparent)}
+.tnx-r>span{display:flex;flex-direction:column;gap:2px;font-size:16px;font-weight:500;color:var(--ink)}
+.tnx-r small,.tnx-n{font-size:13px;font-weight:400;line-height:1.35;color:var(--ink-3)}
+.tnx-n{flex-basis:100%;padding:0 4px 4px 0;min-height:2.7em}
+.tnx .seg3 button{height:40px;padding:0 15px;font-size:15px}
+.tsw{position:relative;flex:none;width:58px;height:34px;border-radius:999px;background:var(--high);box-shadow:inset 0 0 0 2px var(--ink-3);transition:background-color .3s,box-shadow .3s}
+.tsw::after{content:"";position:absolute;left:8px;top:9px;width:16px;height:16px;border-radius:50%;background:var(--ink-3);
+  transition:left .5s var(--spring-fast),top .5s var(--spring-fast),width .5s var(--spring-fast),height .5s var(--spring-fast),background-color .3s}
+.tsw[aria-checked="true"]{background:var(--primary);box-shadow:none}
+.tsw[aria-checked="true"]::after{left:28px;top:4px;width:26px;height:26px;background:var(--on-p)}
+.tsw:active::after{width:28px}
+.tsw:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tfacts{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none;font-size:clamp(14px,1.05cqw,17px);line-height:1.4;color:var(--ink-2)}
+.tfacts li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px}
+.tfacts li::before{content:"";width:8px;height:8px;margin:.5em 0 0 2px;border-radius:2px;rotate:45deg;background:var(--tertiary)}
+@container (max-height:820px){.tfacts li:nth-child(n+3){display:none}}
+@container (max-height:700px){.tfacts{display:none}}
 .seg3{display:flex;flex-wrap:wrap;gap:4px}
 .seg3 button{height:48px;padding:0 20px;border-radius:10px;background:var(--mid);color:var(--ink-2);font-size:16px;font-weight:500;
   transition:border-radius .5s var(--spring-fast),background-color .3s,color .3s}
@@ -495,43 +536,99 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
 .seg3 button:last-child{border-radius:10px 999px 999px 10px}
 .seg3 button:hover{background:var(--high);color:var(--ink)}
 .seg3 button[aria-pressed="true"]{border-radius:999px;background:var(--primary);color:var(--on-p)}
-.tstage{position:absolute;left:38cqw;right:3cqw;top:7cqh;bottom:7cqh;border-radius:clamp(14px,1.5cqw,26px);overflow:hidden;
+.tstage{position:absolute;left:38cqw;right:3cqw;top:7cqh;bottom:7cqh;border-radius:clamp(14px,1.5cqw,26px);overflow:hidden;container-type:size;
   background:radial-gradient(75% 95% at 86% 6%,oklch(.6 .12 var(--h)),transparent 70%),radial-gradient(65% 85% at 4% 100%,oklch(.55 .12 calc(var(--h) + 60)),transparent 72%),
     linear-gradient(160deg,oklch(.36 .08 var(--h)),oklch(.22 .05 calc(var(--h) + 30)));
   box-shadow:0 3cqh 8cqh -3cqh oklch(.05 .04 var(--h) / .75);opacity:0;scale:.94;transition:opacity .6s .2s,scale 1.2s var(--spring) .2s}
 .on .tstage{opacity:1;scale:1}
-.tarea{position:absolute;inset:5px}
-.tw{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);text-align:left;
+/* the shell's bar down the left edge, as on the desktop */
+.tbar{position:absolute;left:0;top:0;bottom:0;width:clamp(30px,6.4cqh,54px);z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8cqh,14px);
+  padding:clamp(10px,2.4cqh,20px) 0;background:oklch(.16 .02 var(--h) / .55)}
+.tlogo{width:46%;aspect-ratio:1;fill:var(--primary)}
+.tbar .wsp{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 5px;border-radius:999px;background:oklch(.24 .025 var(--h) / .8)}
+.tbar .wsp i{width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
+.tbar .wsp i:first-child{height:15px;border-radius:999px;background:var(--primary)}
+.tbar .clk{margin-top:auto;font-size:clamp(10px,1.7cqh,14px);font-weight:600;line-height:1.1;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.tarea{position:absolute;top:8px;right:8px;bottom:8px;left:calc(clamp(30px,6.4cqh,54px) + 6px);transition:bottom .6s var(--spring)}
+.tstage.strip .tarea{bottom:30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tw{position:absolute;z-index:var(--z,1);left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);text-align:left;
   transition:left .85s var(--spring),top .85s var(--spring),width .85s var(--spring),height .85s var(--spring)}
 .tw:focus-visible{outline:none}
 .tw:focus-visible .win{outline:2px solid var(--ink);outline-offset:3px}
-.win{position:absolute;inset:5px;display:flex;flex-direction:column;gap:.7em;padding:clamp(12px,1.3cqw,22px);border-radius:clamp(10px,1cqw,16px);overflow:hidden;
-  container-type:inline-size;background:oklch(.18 .022 var(--h) / .9);box-shadow:inset 0 0 0 1.5px oklch(.42 .03 var(--h));transition:box-shadow .3s}
-.tw.focus .win{box-shadow:inset 0 0 0 2.5px var(--primary)}
-.tt{display:block;font-size:14px;font-weight:450;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tt b{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--c);vertical-align:baseline}
-.tx{position:relative;z-index:1;max-width:14em;font-size:clamp(15px,6.4cqw,27px);font-weight:350;font-stretch:104%;line-height:1.25;color:var(--ink);text-wrap:balance}
-.tsh{position:absolute;right:-14px;bottom:-14px;height:clamp(56px,40%,200px);width:auto;aspect-ratio:1;fill:var(--c);opacity:.9;animation:spin var(--rot) linear infinite}
-@container (max-width:150px){.tx{display:none}}
-@container (max-width:110px){.tt{font-size:0}.tt b{margin:0}}
+.win{position:absolute;inset:5px;display:flex;flex-direction:column;border-radius:clamp(9px,1.4cqh,14px);overflow:hidden;container-type:size;
+  background:oklch(.17 .02 var(--h) / .94);box-shadow:inset 0 0 0 1.5px oklch(.38 .03 var(--h)),0 1.2cqh 3cqh -1.4cqh oklch(.05 .04 var(--h) / .6);transition:box-shadow .3s}
+.tw.focus .win{box-shadow:inset 0 0 0 2.5px var(--primary),0 1.2cqh 3cqh -1.4cqh oklch(.05 .04 var(--h) / .6)}
+.loose .win{box-shadow:inset 0 0 0 1.5px oklch(.38 .03 var(--h)),0 2.4cqh 5cqh -1.6cqh oklch(.04 .04 var(--h) / .8)}
+.loose .tw.focus .win{box-shadow:inset 0 0 0 1.5px oklch(.5 .04 var(--h)),0 2.4cqh 5cqh -1.6cqh oklch(.04 .04 var(--h) / .8)}
+.tt{display:flex;align-items:center;gap:8px;height:32px;flex:none;padding:0 4px 0 12px;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap;overflow:hidden}
+.tt b{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.tt em{flex:1;min-width:0;font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.tt svg{flex:none;width:54px;height:10px;margin-right:6px;fill:none;stroke:var(--ink-3);stroke-width:1.2;stroke-linecap:round}
+.wb{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(5px,3cqh,9px);padding:2px 12px 12px;overflow:hidden}
+.tln{display:flex;align-items:center;gap:7px;min-height:10px;flex:none}
+.tln b{font:600 12px/1 var(--mono);color:var(--primary)}
+.tln i{display:block;width:var(--w);height:6px;border-radius:9px;background:var(--c);opacity:.8}
+.tln s{width:7px;height:12px;border-radius:2px;background:var(--ink);animation:tblink 1.1s steps(1) infinite}
+@keyframes tblink{50%{opacity:0}}
+.k-web{gap:7px}
+.url{display:flex;align-items:center;gap:7px;height:20px;flex:none;padding:0 9px;border-radius:999px;background:color-mix(in oklch,var(--ink) 8%,transparent)}
+.url b{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.url i{width:46%;height:5px;border-radius:9px;background:var(--ink-3);opacity:.7}
+.hero2{flex:1 1 40%;min-height:22px;border-radius:9px;
+  background:radial-gradient(90% 120% at 85% 0%,oklch(.72 .12 calc(var(--h) + 60) / .9),transparent 70%),linear-gradient(130deg,oklch(.46 .13 calc(var(--h) + 40)),oklch(.3 .08 var(--h)))}
+.crd{display:flex;gap:7px;flex:1 1 24%;min-height:16px}
+.crd i{flex:1;border-radius:8px;background:color-mix(in oklch,var(--ink) 9%,transparent)}
+.k-mus{flex-direction:row;align-items:center;gap:clamp(8px,4cqw,16px)}
+.art{position:relative;flex:none;height:min(100cqh - 52px,44cqw,150px);aspect-ratio:1;border-radius:10px;overflow:hidden;
+  background:linear-gradient(140deg,oklch(.64 .14 calc(var(--h) + 130)),oklch(.38 .1 calc(var(--h) + 60)))}
+.art svg{position:absolute;right:-18%;bottom:-18%;width:72%;height:72%;fill:oklch(.92 .08 calc(var(--h) + 160) / .5);animation:spin 40s linear infinite}
+.mi{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.mi>i{display:block;width:var(--w);height:7px;border-radius:9px;background:var(--ink-2)}
+.mi>i+i{height:6px;background:var(--ink-3)}
+.pg{position:relative;height:4px;margin-top:4px;border-radius:9px;background:color-mix(in oklch,var(--ink) 14%,transparent)}
+.pg i{position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:inherit;background:var(--c);animation:tplay 30s linear infinite}
+@keyframes tplay{from{width:10%}to{width:96%}}
+.mc{display:flex;align-items:center;gap:10px}
+.mc b{width:9px;height:9px;border-radius:50%;background:var(--ink-3)}
+.mc b:nth-child(2){width:20px;height:20px;background:var(--c)}
+.nh{display:block;width:54%;height:10px;flex:none;border-radius:9px;background:var(--ink);opacity:.85}
+.np{display:block;width:var(--w);height:6px;flex:none;border-radius:9px;background:var(--ink-3);opacity:.75}
+.ck{display:flex;align-items:center;gap:8px;flex:none}
+.ck b{width:11px;height:11px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.ck.on b{background:var(--c);box-shadow:none}
+.ck i{display:block;width:var(--w);height:6px;border-radius:9px;background:var(--ink-3);opacity:.75}
+.ck.on i{opacity:.4}
+@container (max-height:96px){.wb{display:none}}
+@container (max-width:210px){.mi{display:none}}
+@container (max-width:160px){.tt svg{display:none}}
+@container (max-width:100px){.tt em{display:none}}
+/* the strip's columns, with the ones in view lit */
+.tmap{position:absolute;left:50%;bottom:9px;z-index:3;display:flex;gap:4px;padding:4px 5px;border-radius:999px;background:oklch(.15 .02 var(--h) / .78);
+  translate:-50% 6px;opacity:0;transition:opacity .4s,translate .6s var(--spring)}
+.strip .tmap{opacity:1;translate:-50% 0}
+.tmap i{width:14px;height:6px;border-radius:9px;background:var(--ink-3);opacity:.6;transition:background-color .3s,opacity .3s,width .5s var(--spring-fast)}
+.tmap i.v{background:var(--ink);opacity:1}
+.tmap i.f{width:22px;background:var(--primary);opacity:1}
 
-/* Install: three steps on the primary colour, joined by a line drawn as the scene arrives. */
-.install .lead{width:64cqw}
-.ipath{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.ipath path{fill:none;stroke:var(--on-p);stroke-opacity:.25;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.45,0,.2,1) .4s}
-.on .ipath path{stroke-dashoffset:0}
-.steps{position:absolute;left:5.5cqw;right:5.5cqw;top:27cqh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5cqw;z-index:2}
-.step{display:flex;flex-direction:column;align-items:flex-start}
-.sn{position:relative;width:clamp(72px,min(8cqw,14cqh),130px);aspect-ratio:1;margin-bottom:2.6cqh;scale:.5;opacity:0;
-  transition:scale 1.1s var(--spring-fast) calc(.3s + var(--i) * .15s),opacity .4s calc(.3s + var(--i) * .15s)}
+/* Install, inside the last scene: three numbered steps on a glass panel beside the invitation. */
+.ibox{position:absolute;right:4.5cqw;top:9cqh;width:min(45cqw,780px);z-index:2;padding:clamp(18px,2.8cqh,32px) clamp(20px,2cqw,34px);border-radius:clamp(24px,2.2cqw,38px);
+  background:color-mix(in oklch,var(--surface) 58%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 11%,transparent),0 3cqh 9cqh -4cqh oklch(.04 .04 var(--h) / .7)}
+.ib-h{margin-bottom:2.4cqh;font-size:14px;font-weight:550;letter-spacing:.04em;color:var(--ink-3)}
+.steps{--snw:clamp(46px,min(4.2cqw,7.4cqh),68px);--sg:2.6cqh;display:flex;flex-direction:column;gap:var(--sg);margin:0;padding:0;list-style:none}
+.step{position:relative;isolation:isolate;display:grid;grid-template-columns:var(--snw) minmax(0,1fr);column-gap:clamp(14px,1.3cqw,22px);align-items:start}
+.step>:not(.sn){grid-column:2}
+.step:not(:last-child)::before{content:"";position:absolute;left:calc(var(--snw) / 2 - 1px);top:calc(var(--snw) + 6px);bottom:calc(6px - var(--sg));z-index:-1;
+  border-left:2px dotted color-mix(in oklch,var(--ink) 26%,transparent)}
+.sn{position:relative;width:var(--snw);aspect-ratio:1;grid-row:1/5;scale:.5;opacity:0;
+  transition:scale 1.1s var(--spring-fast) calc(.5s + var(--i) * .15s),opacity .4s calc(.5s + var(--i) * .15s)}
 .on .sn{scale:1;opacity:1}
-.sn svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--on-p);animation:spin var(--rot) linear infinite}
+.sn svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--primary);animation:spin var(--rot) linear infinite}
 .sn>svg{translate:calc(var(--mx,0) * 9%) calc(var(--my,0) * 9%);transition:translate .6s var(--spring)}
-.sn span{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(30px,min(3.4cqw,6cqh),56px);font-weight:400;font-stretch:112%;color:var(--primary);pointer-events:none}
-.step h3{font-size:clamp(22px,2cqw,34px);font-weight:450;font-stretch:108%;letter-spacing:-.012em;line-height:1.15}
-.step p{margin-top:.5em;max-width:21em;font-size:clamp(16px,1.3cqw,21px);font-weight:350;line-height:1.42;color:var(--fg2);text-wrap:pretty}
-.step .btn{margin-top:2.2cqh;max-width:100%}
-.cmd{display:flex;align-items:center;gap:8px;width:100%;max-width:30em;margin-top:2cqh;padding:6px 6px 6px 16px;border-radius:16px;background:var(--on-p);color:var(--primary)}
+.sn span{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--snw) * .42);font-weight:500;font-stretch:112%;color:var(--on-p);pointer-events:none}
+.step h3{padding-top:calc(var(--snw) * .2);font-size:clamp(19px,1.5cqw,26px);font-weight:450;font-stretch:108%;letter-spacing:-.012em;line-height:1.15}
+.step p{margin-top:.4em;font-size:clamp(14.5px,1.05cqw,17px);font-weight:350;line-height:1.45;color:var(--ink-2);text-wrap:pretty}
+.cmd{display:flex;align-items:center;gap:8px;width:100%;margin-top:1.4cqh;padding:6px 6px 6px 14px;border-radius:16px;background:color-mix(in oklch,var(--ink) 8%,transparent);color:var(--ink)}
 /* the command wraps only between its words, so a flag like -File never splits at its hyphen */
 .cmd code{flex:1;min-width:0;font:500 14px/1.4 var(--mono)}
 .cmd code span{white-space:nowrap}
@@ -539,12 +636,12 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
   transition:border-radius .5s var(--spring-fast),background-color .3s}
 .cpy:hover{background:color-mix(in oklch,var(--primary) 28%,transparent)}
 .cpy:active{border-radius:8px}
-@media (min-width:1000px) and (min-height:760px){
-  .step{padding:2.4cqh 1.7cqw 2.8cqh;border-radius:clamp(24px,2.4cqw,40px);background:color-mix(in oklch,var(--on-p) 7%,transparent);
-    box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--on-p) 12%,transparent);transition:background-color .4s,translate .6s var(--spring)}
-  .step:hover{background:color-mix(in oklch,var(--on-p) 11%,transparent);translate:0 -6px}
-}
-.fine{position:absolute;left:5.5cqw;right:5.5cqw;bottom:6cqh;max-width:62em;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:450;line-height:1.45;color:var(--fg2);z-index:2}
+.fine{display:flex;flex-direction:column;gap:6px;margin-top:2.6cqh;padding-top:2cqh;border-top:1px solid color-mix(in oklch,var(--ink) 10%,transparent);
+  font-size:13.5px;font-weight:450;line-height:1.45;color:var(--ink-3)}
+.fine a{text-decoration:underline 1.5px color-mix(in oklch,var(--primary) 55%,transparent);text-underline-offset:.2em}
+@container (max-height:800px) or (max-width:1200px){.fine p+p{display:none}}
+@container (max-width:1200px){.ibox{top:6cqh}}
+@container (max-height:700px){.step p{display:none}.step .cmd{margin-top:8px}}
 
 /* How it was built: the two totals, the tally behind them, a row per model, and a dot for every agent. */
 .ledger{position:absolute;left:5.5cqw;top:6.5cqh;bottom:4.5cqh;width:47cqw;z-index:2;display:flex;flex-direction:column;gap:3cqh;overflow:hidden}
@@ -588,15 +685,60 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
 .on .models td.mb b{transform:none}
 .models .none{color:var(--ink-3)}
 .galaxy{position:absolute;left:57cqw;right:3cqw;top:5cqh;bottom:max(13cqh,96px)}
-.gx{position:absolute;inset:0;width:100%;height:100%}
-.gx .d{fill:var(--c);fill-opacity:var(--o);translate:var(--fx) var(--fy);opacity:0;transition:translate 1.7s cubic-bezier(.16,.9,.3,1) var(--dl),opacity .3s var(--dl)}
+.gx{position:absolute;inset:0;width:100%;height:100%;display:block}
 .g0{--c:var(--primary)}.g1{--c:var(--tertiary)}.g2{--c:var(--quad)}.g3{--c:var(--quin)}
-.on .gx .d{translate:0 0;opacity:1}
-.on .gx .sp{animation:spin 260s linear 3.4s infinite}
+/* The dots are painted once onto one canvas; the turn is the compositor's job, not a thousand repaints. */
+.on .gx{animation:spin 260s linear 3.4s infinite;will-change:rotate}
 .gcap{position:absolute;left:57cqw;right:3cqw;bottom:4.5cqh;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:14px;font-weight:450;color:var(--ink-2)}
 .gcap>span:first-child{flex-basis:100%;text-align:center;color:var(--ink-3)}
 .gcap i{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--c)}
 .bnote{margin-top:auto;padding-top:.5cqh;font-size:13px;font-weight:450;line-height:1.45;color:var(--ink-3);text-wrap:pretty}
+
+/* Plugged into Windows: a lead and a bento of what talks to Windows directly. */
+.native .lead{width:min(72cqw,1200px)}
+.bento{position:absolute;left:5.5cqw;right:3.2cqw;top:35cqh;bottom:5cqh;z-index:2;margin:0;padding:0;list-style:none;display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(8px,.95cqw,16px)}
+.bt{--d:calc(.28s + var(--i) * 55ms);position:relative;display:flex;flex-direction:column;gap:.7cqh;min-width:0;padding:clamp(14px,1.25cqw,24px);border-radius:clamp(20px,1.8cqw,32px);overflow:hidden;
+  background:color-mix(in oklch,var(--ink) 5.5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--ink) 9%,transparent);
+  transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));opacity:0;translate:0 6cqh;scale:.92;
+  transition:transform .6s var(--out),background-color .4s,opacity .7s var(--d),translate 1.2s var(--spring) var(--d),scale 1.2s var(--spring) var(--d)}
+.on .bt{opacity:1;translate:0 0;scale:1}
+.bt.tl{transition:transform .14s linear,background-color .4s,opacity .7s var(--d),translate 1.2s var(--spring) var(--d),scale 1.2s var(--spring) var(--d)}
+.bt:hover{background:color-mix(in oklch,var(--ink) 8.5%,transparent)}
+.bt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;
+  background:radial-gradient(min(340px,30cqw) circle at var(--mx,50%) var(--my,0%),color-mix(in oklch,var(--primary) 24%,transparent),transparent 72%)}
+.bt.tl::before{opacity:1}
+.bt>*{position:relative}
+.bt .bsh{flex:none;width:clamp(26px,min(2.3cqw,4.2cqh),42px);height:auto;aspect-ratio:1;margin-bottom:auto;fill:var(--primary);transition:rotate 1.2s var(--spring)}
+.bt:hover .bsh{rotate:90deg}
+.bt h3{font-size:clamp(16px,min(1.3cqw,2.35cqh),24px);font-weight:500;font-stretch:108%;line-height:1.14;letter-spacing:-.012em;text-wrap:balance}
+.bt p{font-size:clamp(13px,min(.98cqw,1.75cqh),16px);line-height:1.42;color:var(--ink-2);text-wrap:pretty}
+.b-big{grid-column:span 2;grid-row:span 2}
+.b-wide{grid-column:span 2}
+.b-big h3{max-width:11em;font-size:clamp(28px,min(2.9cqw,5.2cqh),56px);font-weight:300;font-stretch:120%;letter-spacing:-.04em;line-height:1}
+.b-big p{max-width:24em;font-size:clamp(15px,min(1.2cqw,2.1cqh),20px)}
+.bt.fp{background:var(--primary);color:var(--on-p);box-shadow:none}
+.bt.fp p{color:color-mix(in oklch,var(--on-p) 80%,transparent)}
+.bt.ft{background:var(--tertiary);color:var(--on-t);box-shadow:none}
+.bt.ft p{color:color-mix(in oklch,var(--on-t) 80%,transparent)}
+.bt.ft .bsh{fill:var(--on-t)}
+.bt.fp::before,.bt.ft::before{background:radial-gradient(min(340px,30cqw) circle at var(--mx,50%) var(--my,0%),rgb(255 255 255 / .34),transparent 72%)}
+.b-big .bgs{position:absolute;right:-22%;bottom:-38%;width:86%;aspect-ratio:1;fill:color-mix(in oklch,var(--on-p) 9%,transparent);animation:spin 120s linear infinite}
+/* Five workspace dots, and the active one hopping between desktops. */
+.hop{position:relative;display:flex;align-items:center;gap:14px;width:max-content;margin-bottom:auto;padding:12px;border-radius:999px;background:color-mix(in oklch,var(--on-p) 13%,transparent)}
+.hop i{width:16px;height:16px;border-radius:50%;background:color-mix(in oklch,var(--on-p) 42%,transparent)}
+.hop b{position:absolute;left:3px;top:50%;width:34px;height:16px;margin-top:-8px;border-radius:999px;background:var(--on-p);animation:hop 7s var(--spring) infinite}
+@keyframes hop{0%,16%{translate:0 0}20%,36%{translate:30px 0}40%,56%{translate:90px 0}60%,76%{translate:60px 0}80%,96%{translate:120px 0}100%{translate:0 0}}
+@container (max-height:640px){.bt:not(.b-big) p{display:none}}
+
+/* The finale */
+.who .fin{font-size:clamp(52px,min(9.6cqw,16.5cqh),200px);font-weight:250;font-stretch:125%;letter-spacing:-.055em;line-height:.9;color:var(--ink)}
+.who .fin+.cap{margin-top:3.4cqh;max-width:26em}
+.foot p:first-child{max-width:60em;line-height:1.5}
+.get .who{top:11cqh;width:41cqw}
+.get .who .fin{font-size:clamp(48px,min(6.6cqw,13cqh),150px)}
+.get .who .fin+.cap{max-width:19em}
+.get .cta{margin-top:4.5cqh}
 
 /* Credits */
 .credits .big{right:-16cqw;top:-36cqh;width:min(62cqw,118cqh);aspect-ratio:1;fill:var(--s-cont);animation:spin 220s linear infinite reverse;
@@ -620,7 +762,6 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
   .ws{container-type:inline-size;height:auto;min-height:0;padding:clamp(26px,7cqw,56px) clamp(20px,5.5cqw,48px);display:flex;flex-direction:column;gap:clamp(18px,4cqw,34px)}
   .ws>*{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto!important}
   .ws>.drift{position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important}
-  .ws>.ipath{display:none}
   .lead{gap:14px}
   .title{font-size:clamp(38px,10cqw,72px)!important}
   .ws>.sky{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important}
@@ -648,11 +789,10 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
   .er{display:contents}
   .el{max-width:none;text-align:left!important;margin:0!important;align-self:stretch!important}
   .tstage{height:min(118cqw,560px)}
-  .steps{display:flex;flex-direction:column;gap:34px}
-  .sn{width:84px;margin-bottom:16px}
-  .step .btn{margin-top:16px}
+  .tiling .lead{width:auto}
+  .tnx{max-width:none}
   .cmd{margin-top:14px}
-  .fine{margin-top:6px}
+  .ibox{padding:24px 22px}
   .ledger{gap:22px}
   .figs{flex-wrap:wrap;gap:18px 36px}
   .fig>span{max-width:none}
@@ -670,6 +810,12 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
   .gcap,.bnote{max-width:none}
   .roles{grid-template-columns:1fr;gap:18px;margin-top:28px}
   .credits .cta{margin-top:28px}
+  .native .lead{width:auto}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto}
+  .b-big{grid-row:auto;min-height:clamp(250px,54cqw,360px)}
+  .bt{min-height:150px;opacity:1;translate:none;scale:none;transition:background-color .4s}
+  .bt .bsh{margin-bottom:18px}
+  .who .fin{font-size:clamp(52px,15cqw,110px)!important}
   .foot{flex-direction:column;align-items:flex-start;margin-top:10px}
   /* Reading on a phone must not wait for a section entrance or replay on every scroll. */
   .ws:not(.hero) .rv{opacity:1;translate:none;transition:none}
@@ -773,19 +919,18 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
   .seg3 button:hover:not([aria-pressed="true"]){background:var(--high)}
   .seg3 button[aria-pressed="true"]{background:var(--primary)}
 
+  .tnx-r.lay{flex-direction:column;align-items:stretch}
+  .tnx-n{min-height:0}
+
   /* Install: three steps in order, joined by a line. */
-  .step{position:relative;isolation:isolate;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;align-items:start}
-  .step:not(:last-child)::before{content:"";position:absolute;left:31px;top:70px;bottom:-30px;z-index:-1;border-left:2px dotted color-mix(in oklch,var(--on-p) 35%,transparent)}
-  .step .sn{width:64px;margin:0;grid-row:1/4}
-  .step>:not(.sn){grid-column:2}
+  .steps{--snw:48px;--sg:30px}
   .sn svg{animation:none}
-  .step h3{font-size:22px;padding-top:2px}
-  .step p{font-size:17px;margin-top:4px}
+  .step h3{font-size:21px}
+  .step p{font-size:16.5px;margin-top:4px}
   .step .btn,.step .cmd{grid-column:1/-1;margin-top:16px;max-width:none}
-  .steps{gap:40px}
+  .ibox{padding:22px 18px;border-radius:28px}
   .btn{height:52px;padding:0 22px}
   .btn.off{height:auto;min-height:52px;max-width:100%;padding:14px 18px;white-space:normal;text-align:center;line-height:1.3}
-  .install .btn.off{opacity:1;background:color-mix(in oklch,var(--on-p) 72%,var(--primary))}
   .cmd{flex-direction:column;align-items:stretch;gap:10px;padding:16px}
   .cmd code{font-size:14px;line-height:1.5}
   .cpy{height:44px;border-radius:14px}
@@ -796,9 +941,8 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
   .models td.mb{min-width:34px;padding-left:10px}
   .models .r{padding-left:10px}
   .galaxy{height:min(88cqw,420px)}
-  /* The galaxy blooms in as one picture. Dots that fly out and turn would repaint over a thousand circles every frame. */
-  .gx .d{translate:0 0;opacity:1;transition:none}
-  .on .gx .sp{animation:none}
+  /* The galaxy blooms in as one picture, and holds still. */
+  .on .gx{animation:none}
   .galaxy{opacity:0;scale:.86;transition:opacity .8s,scale 1.5s var(--spring)}
   .on .galaxy{opacity:1;scale:1}
 
@@ -810,6 +954,12 @@ main{position:relative;z-index:1;margin:var(--edge) var(--edge) var(--edge) var(
   .roles{margin-top:30px;gap:20px}
   .credits .cta{margin-top:30px}
   .credits .cta .btn{flex:1 1 100%}
+  .bento{grid-template-columns:1fr}
+  .b-big,.b-wide{grid-column:auto}
+  .bt{min-height:0}
+  .bt .bsh{margin-bottom:14px}
+  .who .fin{font-size:clamp(48px,16cqw,76px)!important}
+  .bar .spaces{max-width:340px}
   .foot{margin-top:26px}
 
   @media (hover:none){
@@ -864,7 +1014,7 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
 
 <main id="app"></main>
 <noscript><p class="nojs">Caelestia for Windows. Turn on JavaScript to see the shell in action.</p></noscript>
-<div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="track" aria-hidden="true"></div>
 
 <script src="release-download.js"></script>
 <script>
@@ -1115,7 +1265,7 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
   const root = document.documentElement, fx = document.querySelector(".fx");
   function setHue(h, save = true) {
     hue = h + 360 * Math.round((hue - h) / 360);        // take the short way round
-    root.style.setProperty("--h", hue); Snd.hue(hue); skyKick();
+    root.style.setProperty("--h", hue); Snd.hue(hue); skyKick(); galaxyTint();
     document.querySelectorAll("[data-papers] .chip").forEach(c => c.setAttribute("aria-pressed", String(+c.dataset.h === ((h % 360) + 360) % 360)));
     if (save) try { localStorage.setItem("caelestia-hue", h); } catch {}
   }
@@ -1228,12 +1378,15 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
   const stateAt = t => { const s = {...INIT}; for (const e of EV) { if (e.at > t + 1e-6) break; Object.assign(s, e.p); } return s; };
   const chAt = t => CH.reduce((k, c, i) => t >= c.s - 1e-6 ? i : k, 0);
   const NXL = ["Appearance", "Bar", "Notifications", "Session"];
-  const FEATURES = ["Bar", "Launcher", "Dashboard", "Notifications", "Window tiling", "Colours from your wallpaper", "Session menu", "Nexus settings", "Virtual desktops", "Wallpaper Engine", "Every monitor"];
+  const FEATURES = ["Bar", "Launcher", "Dashboard", "Notifications", "Window tiling", "Colours from your wallpaper", "Session menu", "Nexus settings", "Virtual desktops", "System tray", "Live window previews", "Screen recorder", "Wallpaper Engine", "Every monitor"];
   const SPARK = "M16 2.5l2.6 8.2a5 5 0 0 0 3.3 3.3L30 16.5l-8.1 2.5a5 5 0 0 0-3.3 3.3L16 30.5l-2.6-8.2a5 5 0 0 0-3.3-3.3L2 16.5l8.1-2.5a5 5 0 0 0 3.3-3.3z";
   const PWR = ["M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z", "M19.5 14.5A8 8 0 1 1 9.5 4.5a6.2 6.2 0 0 0 10 10z", "M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4.5H15", "M12 3.5v8M6.6 7a7.5 7.5 0 1 0 10.8 0"];
   const LN = [[20, "--m-p"], [30, "--m-ink2"], [14, "--m-t"], [33, "--m-ink2"], [24, "--m-q"], [11, "--m-dim"], [27, "--m-ink2"], [18, "--m-u"], [31, "--m-ink2"], [16, "--m-p"], [25, "--m-ink2"], [12, "--m-s"], [29, "--m-ink2"]];
   const miniHtml = label => `<div class="mini" role="img" aria-label="${esc(label)}" data-tile="2" data-d="" data-note="0" data-nx="0" data-tog="0">
     <div class="m-bar"><svg class="m-star" viewBox="0 0 32 32"><path d="${SPARK}"/></svg><div class="m-ws"><i></i><b></b><b></b><b></b><b></b></div>
+      <div class="m-apps"><i class="on" style="--c:var(--m-p)"></i><i style="--c:var(--m-t)"></i><i style="--c:var(--m-q)"></i></div>
+      <p class="m-act"><b></b><span>Code</span></p>
+      <div class="m-sys"><i style="--c:var(--m-u)"></i><i style="--c:var(--m-s)"></i><i style="--c:var(--m-q)"></i></div>
       <div class="m-tray"><b></b><b></b><b></b></div><p class="m-clock"><span></span><span></span></p><i class="m-pow"></i></div>
     <div class="m-desk"><div class="m-wall">${shapeSvg("cookie12")}</div>
       <div class="m-win w1"><div class="wc"><p class="tb"><b style="--c:var(--m-p)"></b>Code</p><div class="ln">${LN.map(([w, c]) => `<i style="--w:${w}cqw;--c:var(${c})"></i>`).join("")}</div></div></div>
@@ -1250,7 +1403,8 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
       <div class="m-dr t d-dash"><div><p class="m-tm"></p><p class="m-dt"></p></div><div class="cal">${"<i></i>".repeat(35)}</div><div class="med"><b></b><span><i></i></span></div></div>
       <div class="m-dr tr d-note"><div class="nc na"><b style="--c:var(--m-t)"></b><div><p>Screenshot saved</p><i></i></div></div><div class="nc nb"><b style="--c:var(--m-q)"></b><div><p>Now playing</p><i></i></div></div></div>
       <div class="m-dr r d-sess">${PWR.map(d => `<b><svg viewBox="0 0 24 24"><path d="${d}"/></svg></b>`).join("")}<i class="ss-hl"></i></div>
-    </div></div>`;
+    </div>
+    <div class="m-prev"><p class="tb"><b style="--c:var(--m-p)"></b>Code</p><div class="pv">${LN.slice(0, 7).map(([w, c]) => `<i style="--w:${w * .42}cqw;--c:var(${c})"></i>`).join("")}</div></div></div>`;
   function paintMini(el, s) {
     const d = el.dataset, st = el.style;
     d.tile = s.tile; d.d = s.d; d.note = s.n; d.nx = s.nx; d.tog = s.tog;
@@ -1394,7 +1548,7 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
   /* ---------- every edge: pointing at a panel's name opens it in the drawing ----------
      Until the visitor picks one, the panels take turns. After that the choice is theirs. */
   const EDGES = [
-    ["bar", "l", "Bar", "Workspaces, your open apps, the tray, clock and status.", {ws: 3}],
+    ["bar", "l", "Bar", "Workspaces, running apps, a live preview of the active window, the tray, clock and status.", {ws: 3}],
     ["dash", "t", "Dashboard", "Time, calendar, weather, music and live system graphs.", {d: "dash"}],
     ["note", "n", "Notifications", "Popups, a history sidebar and quick toggles.", {n: 1}],
     ["sess", "s", "Session", "Lock, sleep, restart or shut down.", {d: "sess", ssel: 1}],
@@ -1422,24 +1576,35 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
     return {set(o) { on = o; cycle(); }, sync: cycle};
   }
 
-  /* ---------- tiling: the shell's three layouts, worked out the way the tiler does ----------
-     Dwindle halves the space for each new window, turning the split each time. Master keeps one
-     big window and stacks the rest. Scrolling lays windows out as a strip and brings the focused
-     one into view. Until the visitor touches it, the layouts take turns. */
-  const TILES = [
-    ["Workspaces", "Each workspace is a Windows 11 virtual desktop.", "--primary", "cookie9"],
-    ["Notifications", "Windows notifications land in Caelestia's sidebar.", "--tertiary", "flower"],
-    ["Wallpaper Engine", "Its wallpapers set the colours too.", "--quad", "sunny"],
-    ["Monitors", "A bar on every screen, at any scaling.", "--quin", "clover"]
-  ];
+  /* ---------- tiling: the native tiler's three layouts, worked out the way it does ----------
+     Tiling starts off, so the windows sit wherever their apps put them until the switch is turned on.
+     Dwindle halves the space for each new window, turning the split each time. Master keeps one big
+     window on the left (55%) and stacks the rest. Scrolling lays the windows out as a strip of half-width
+     columns and brings the focused one into view. Clicking a window focuses it, as on Windows. Until the
+     visitor touches anything, the demo turns tiling on and the layouts take turns. */
+  const TILES = [["Terminal", "term", "--primary"], ["Browser", "web", "--tertiary"], ["Music", "mus", "--quad"], ["Notes", "not", "--quin"]];
+  const LOOSE = [[3, 5, 58, 62], [33, 16, 54, 60], [52, 2, 46, 52], [14, 40, 52, 56]];
+  const LAY_NOTE = {dwindle: "Each new window splits the space in half, turning the split each time.",
+    master: "One main window on the left, with the rest stacked beside it.",
+    scrolling: "A strip of half-width columns that scrolls to the window you focus."};
+  const WCTL = `<svg viewBox="0 0 54 10" aria-hidden="true"><path d="M3 5h7M23 1.5h7v7h-7zM43 1.5l7 7M50 1.5l-7 7"/></svg>`;
+  const TERM = [[1, 30, "--ink-2"], [0, 62, "--ink-3"], [0, 48, "--ink-3"], [0, 70, "--tertiary"], [1, 26, "--ink-2"], [0, 54, "--quad"], [0, 38, "--ink-3"]];
+  // just enough of each app to read as that app at any tile size
+  const winBody = k => k === "term" ? TERM.map(([p, w, c]) => `<span class="tln">${p ? "<b>›</b>" : ""}<i style="--w:${w}%;--c:var(${c})"></i></span>`).join("") + `<span class="tln"><b>›</b><s></s></span>`
+    : k === "web" ? `<span class="url"><b></b><i></i></span><span class="hero2"></span><span class="crd"><i></i><i></i><i></i></span>`
+    : k === "mus" ? `<span class="art">${shapeSvg("cookie6")}</span><span class="mi"><i style="--w:72%"></i><i style="--w:46%"></i><span class="pg"><i></i></span><span class="mc"><b></b><b></b><b></b></span></span>`
+    : `<span class="nh"></span>${[92, 84, 60].map(w => `<i class="np" style="--w:${w}%"></i>`).join("")}${[58, 44, 66].map((w, j) => `<span class="ck${j ? "" : " on"}"><b></b><i style="--w:${w}%"></i></span>`).join("")}`;
   function tiler() {
-    const sec = document.getElementById("tiling"), wins = [...sec.querySelectorAll(".tw")], btns = [...sec.querySelectorAll(".seg3 button")], L = ["dwindle", "master", "scrolling"];
-    let layout = "dwindle", order = wins.map((_, i) => i), foc = 0, on = false, auto = !reduced.matches, timer = 0;
+    const sec = document.getElementById("tiling"), stage = sec.querySelector(".tstage"), wins = [...sec.querySelectorAll(".tw")], btns = [...sec.querySelectorAll(".seg3 button")],
+      sw = sec.querySelector(".tsw"), swNote = sec.querySelector("[data-tl-note]"), layNote = sec.querySelector("[data-lay-note]"), dots = [...sec.querySelectorAll(".tmap i")],
+      L = ["dwindle", "master", "scrolling"], COL = 50;
+    let layout = "dwindle", tiled = reduced.matches, order = wins.map((_, i) => i), foc = 0, on = false, auto = !reduced.matches, timer = 0, hops = 0, wait = 1900;
     const rects = () => {
+      if (!tiled) return LOOSE;
       const R = [], n = order.length;
       if (layout === "master") order.forEach((w, j) => R[w] = j ? [55, (j - 1) * 100 / (n - 1), 45, 100 / (n - 1)] : [0, 0, 55, 100]);
       // the strip centres the focused column, but never scrolls past either end
-      else if (layout === "scrolling") { const off = Math.max(100 - n * 45, Math.min(0, 27.5 - order.indexOf(foc) * 45)); order.forEach((w, j) => R[w] = [off + j * 45, 0, 45, 100]); }
+      else if (layout === "scrolling") { const off = Math.max(100 - n * COL, Math.min(0, (100 - COL) / 2 - order.indexOf(foc) * COL)); order.forEach((w, j) => R[w] = [off + j * COL, 0, COL, 100]); }
       else { let x = 0, y = 0, w = 100, h = 100; order.forEach((id, j) => {
         if (j === n - 1) R[id] = [x, y, w, h];
         else if (j % 2) { R[id] = [x, y, w, h / 2]; y += h / 2; h /= 2; }
@@ -1447,25 +1612,30 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
       return R;
     };
     const paint = () => {
-      const R = rects();
-      wins.forEach((el, i) => { const [x, y, w, h] = R[i]; el.style.cssText = `--x:${x};--y:${y};--w:${w};--h:${h}`; el.classList.toggle("focus", i === foc); el.setAttribute("aria-current", i === foc); });
+      const R = rects(), strip = tiled && layout === "scrolling";
+      wins.forEach((el, i) => { const [x, y, w, h] = R[i]; el.style.cssText = `--x:${x};--y:${y};--w:${w};--h:${h};--z:${i === foc ? 9 : tiled ? 1 : i + 2}`; el.classList.toggle("focus", i === foc); el.setAttribute("aria-current", i === foc); });
+      stage.classList.toggle("strip", strip); stage.classList.toggle("loose", !tiled);
+      sw.setAttribute("aria-checked", tiled); swNote.textContent = tiled ? "On, for the apps you list" : "Off until you turn it on";
       btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.l === layout));
+      layNote.textContent = tiled ? LAY_NOTE[layout] : "Saved now, used once tiling is on.";
+      dots.forEach((d, j) => { const [x, , w] = R[order[j]]; d.classList.toggle("v", strip && x > -1 && x + w < 101); d.classList.toggle("f", order[j] === foc); });
     };
-    const use = (l, user) => { if (l === layout) return; layout = l; paint(); if (user) wins.forEach((_, i) => Snd.sfx("slide", i)); };
-    const cycle = () => { clearTimeout(timer); if (!on || !auto || hidden()) return; timer = setTimeout(() => { use(L[(L.indexOf(layout) + 1) % L.length]); cycle(); }, 3400); };
+    const setTiled = (t, user) => { if (t === tiled) return; tiled = t; paint(); if (user) Snd.sfx(t ? "boing" : "pop"); };
+    const use = (l, user) => { if (l === layout) return; layout = l; hops = 0; paint(); if (user && tiled) wins.forEach((_, i) => Snd.sfx("slide", i)); };
+    // one step of the demo, returning how long to hold it
+    const tick = () => {
+      if (!tiled) { setTiled(true); return 3400; }
+      if (layout === "scrolling" && hops < 2) { hops++; foc = order[(order.indexOf(foc) + 1) % order.length]; paint(); return 1900; }
+      use(L[(L.indexOf(layout) + 1) % L.length]); return layout === "scrolling" ? 1900 : 3400;
+    };
+    const cycle = () => { clearTimeout(timer); if (!on || !auto || hidden()) return; timer = setTimeout(() => { wait = tick(); cycle(); }, wait); };
     const stop = () => { auto = false; clearTimeout(timer); };
+    sw.addEventListener("click", () => { stop(); setTiled(!tiled, true); });
     btns.forEach(b => b.addEventListener("click", () => { stop(); use(b.dataset.l, true); }));
     wins.forEach((el, i) => {
-      el.addEventListener("click", () => {
-        stop();
-        // in Master, the window you pick swaps places with the big one
-        if (layout === "master" && order[0] !== i) { const j = order.indexOf(i); [order[0], order[j]] = [order[j], order[0]]; Snd.sfx("boing"); }
-        else Snd.sfx(layout === "scrolling" && foc !== i ? "slide" : "pop", i);
-        foc = i; paint();
-        const pa = el.querySelector("path[data-shape]"); pa?._m?.to(pick(BLOOM, pa._m.name));
-      });
+      el.addEventListener("click", () => { stop(); Snd.sfx(tiled && layout === "scrolling" && foc !== i ? "slide" : "pop", i); foc = i; paint(); });
       // a keyboard visitor tabbing along the strip brings each window into view
-      el.addEventListener("focus", () => { if (layout === "scrolling" && foc !== i && el.matches(":focus-visible")) { foc = i; paint(); } });
+      el.addEventListener("focus", () => { if (tiled && layout === "scrolling" && foc !== i && el.matches(":focus-visible")) { foc = i; paint(); } });
     });
     paint();
     return {set(o) { on = o; cycle(); }, sync: cycle};
@@ -1474,8 +1644,21 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
   document.addEventListener("visibilitychange", () => Object.values(ctl).forEach(c => c.sync()));
 
   /* ---------- scenes ---------- */
-  const SCN = [["intro", "Caelestia", "cookie12"], ["run", "See it run", "cookie6"], ["edges", "Panels", "sunny"], ["tiling", "Tiling", "flower"],
-    ["install", "Install", "cookie9"], ["build", "How it was built", "verysunny"], ["credits", "Credits", "clover"]];
+  const SCN = [["intro", "Caelestia", "cookie12"], ["native", "Made for Windows", "gem"], ["run", "See it run", "cookie6"], ["edges", "Panels", "sunny"], ["tiling", "Tiling", "flower"],
+    ["build", "How it was built", "verysunny"], ["get", "Get it", "clover"]];
+  // What talks to Windows directly: [shape, title, text, size, flood]
+  const NATIVE = [
+    ["", "Virtual desktops are your workspaces", "The workspace bar switches, creates and moves windows between real Windows 11 virtual desktops.", "big", "fp"],
+    ["cookie6", "Your tray and your open apps", "Tray icons with their own menus, and running apps with a live preview of the active window."],
+    ["sunny", "Media from any player", "Artwork, play, pause and skip for whatever is playing, through Windows' own media controls.", "wide"],
+    ["flower", "Audio, Wi-Fi, Bluetooth, brightness", "Core Audio, WlanAPI, WinRT Bluetooth and monitor brightness, wired in natively."],
+    ["clover", "Your notifications, mirrored", "Windows toasts land in Caelestia's history drawer, once you allow it."],
+    ["softburst", "Light, dark or by the sun", "Switch at sunset, at set times, with Windows' app mode or by the wallpaper."],
+    ["pentagon", "Clipboard on Windows' history", "A Material picker over the clipboard history Windows already keeps."],
+    ["cookie9", "A wallpaper for every display", "Pick images or Wallpaper Engine projects per monitor, and the colours follow your wallpaper.", "wide"],
+    ["verysunny", "Updates that roll back", "Nexus updates in place and can return to the previous version. Your settings stay."],
+    ["cookie4", "No admin rights", "Installs to your profile. Uninstalling puts your taskbar back.", "", "ft"]];
+
   let D = null, agentsN = null, groups = [], builders = [], SECs = [], SCs = [], links = [];
   // The build scene draws from the figures alone, so it can be filled in again when they arrive.
   function buildHtml(d) {
@@ -1510,7 +1693,7 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
       <td class="mb ${tint(m.provider)}" aria-hidden="true"><i><b style="--f:${(m.tok / counted[0].tok).toFixed(4)};--i:${i}"></b></i></td>
       <td class="r">${tk(m.tok)}</td><td class="r${isNum(m.apiCostUsd) ? "" : " none"}">${isNum(m.apiCostUsd) ? usd0(m.apiCostUsd) : "Rate unavailable"}</td></tr>`).join("");
     const num = (v, f, src) => `<span class="num" ${counter(v, f)} data-flat${src ? " data-src" : ""}>${shown0(v, f)}</span>`;
-    const fig = (v, f, text) => `<p class="fig"><b ${counter(v, f)}>${shown0(v, f)}</b><span>${text}</span></p>`;
+    const fig = (v, f, text) => `<p class="fig"><b ${counter(v, f)} data-flat>${shown0(v, f)}</b><span>${text}</span></p>`;
     const span = u.session?.start && u.asOf ? `, ${esc(day(u.session.start))} to ${esc(day(u.asOf))}` : "";
     // Where the estimate went, in the same four groups and colours as the agents and the model rows.
     const bucket = name => groups.slice(0, 3).some(g => g[0] === name) ? name : "Others";
@@ -1545,21 +1728,30 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
         <div class="copy">
           <h1 class="name" aria-label="Caelestia"><span aria-hidden="true">${[..."Caelestia"].map((ch, i, a) => { const t = i / (a.length - 1), lo = t < .5;
             return `<span class="lt" style="--i:${i};--a:var(${lo ? "--ink" : "--primary"});--b:var(${lo ? "--primary" : "--tertiary"});--t:${(lo ? t * 2 : t * 2 - 1).toFixed(3)}">${ch}</span>`; }).join("")}</span></h1>
-          <p class="pitch rv" style="--rd:.75s">The Caelestia shell from Hyprland, ported to Windows&nbsp;11.</p>
-          <p class="sub rv" style="--rd:.9s">A new bar, launcher, dashboard and window tiling for your desktop, coloured by your wallpaper. Built on the Windows Quickshell backend from ii-windows.</p>
-          <div class="cta rv" style="--rd:1.05s"><a class="btn pri" href="#install">Get Caelestia</a><a class="btn ton" href="#run">Watch it run</a></div>
+          <p class="pitch rv" style="--rd:.75s">The Caelestia desktop, on Windows&nbsp;11.</p>
+          <p class="sub rv" style="--rd:.9s">A bar, launcher, dashboard, notifications and tiling, coloured by your wallpaper. Taskbar hiding, tiling and start at sign-in stay off until you turn them on.</p>
+          <div class="cta rv" style="--rd:1.05s"><a class="btn pri" href="#get">Get Caelestia</a><a class="btn ton" href="#run">Watch it run</a></div>
           <div class="wall rv" style="--rd:1.2s"><span>Try a wallpaper</span><div class="papers" role="group" aria-label="Wallpaper" data-papers>${chips()}</div></div>
         </div>
         <div class="screen" id="hero-screen">
-          ${miniHtml("A live drawing of the Caelestia shell: the bar with workspace dots and a clock, tiled windows, and panels sliding out of the screen's edges.")}
+          ${miniHtml("A live drawing of the Caelestia shell: the bar with workspaces, running apps, a live preview of the active window, the tray and a clock, with tiled windows and panels sliding out of the screen's edges.")}
           <button class="hold" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span>Pause</span></button></div>
         <div class="marq" aria-hidden="true"><div class="mq">${[0, 1].map(() => FEATURES.map(f => `<span>${esc(f)}<svg viewBox="0 0 32 32"><path d="${SPARK}"/></svg></span>`).join("")).join("")}</div></div>
       </section></div>
 
+      <div class="scene"><section id="native" class="ws native" tabindex="-1" aria-labelledby="nat-h">
+        <canvas class="sky" data-sky=".35" aria-hidden="true"></canvas>
+        <div class="drift" data-drift="17" data-shapes="6" data-fade=".5" aria-hidden="true"></div>
+        <div class="lead"><h2 class="title" data-k="02 / 07" id="nat-h">Plugged into Windows</h2>
+          <p class="cap rv">Each panel reads from Windows itself: your desktops, tray, media and devices.</p></div>
+        <ul class="bento" aria-label="What runs natively">${NATIVE.map(([sh, t, x, size, fl], i) => `<li class="bt${size ? ` b-${size}` : ""}${fl ? ` ${fl}` : ""}" style="--i:${i}">${size === "big"
+          ? `${shapeSvg("cookie12", "bgs")}<div class="hop" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>` : shapeSvg(sh, "bsh")}<h3>${esc(t)}</h3><p>${esc(x)}</p></li>`).join("")}</ul>
+      </section></div>
+
       <div class="scene"><section id="run" class="ws run" tabindex="-1" aria-labelledby="run-h">
         <canvas class="sky" data-sky=".35" aria-hidden="true"></canvas>
-        <div class="drift" data-drift="13" data-shapes="6" data-fade=".45" aria-hidden="true"></div><span class="numeral bl" aria-hidden="true">02</span>
-        <div class="lead"><h2 class="title" data-k="02 / 07" id="run-h">See it run</h2>
+        <div class="drift" data-drift="13" data-shapes="6" data-fade=".45" aria-hidden="true"></div><span class="numeral bl" aria-hidden="true">03</span>
+        <div class="lead"><h2 class="title" data-k="03 / 07" id="run-h">See it run</h2>
           <ol class="cues" aria-label="What the demo shows">${CH.map((c, i) => `<li${i ? "" : ' class="now"'}><h3>${esc(c.title)}</h3><div><p>${esc(c.text)}</p></div></li>`).join("")}</ol>
           <p class="small note rv" style="--rd:.8s">A drawing of the shell, made in code.</p></div>
         <div class="player rv" style="--rd:.25s"><div class="pscreen"><video playsinline muted preload="metadata" aria-label="Demo of Caelestia running on Windows 11"></video>
@@ -1571,9 +1763,9 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
       </section></div>
 
       <div class="scene"><section id="edges" class="ws edges flood-t" tabindex="-1" aria-labelledby="edges-h">
-        <div class="drift" data-drift="21" data-shapes="7" data-flood aria-hidden="true"></div><span class="numeral bl" aria-hidden="true">03</span>
+        <div class="drift" data-drift="21" data-shapes="7" data-flood aria-hidden="true"></div><span class="numeral bl" aria-hidden="true">04</span>
         <div class="emap">
-          <div class="h"><h2 class="title" data-k="03 / 07" id="edges-h">Every edge opens something</h2><p class="cap rv">Pick a name to open its panel.</p></div>
+          <div class="h"><h2 class="title" data-k="04 / 07" id="edges-h">Every edge opens something</h2><p class="cap rv">Pick a name to open its panel.</p></div>
           <div class="escreen">${miniHtml("A drawing of the Caelestia shell. The panel named alongside it is open.")}</div>
           ${edge(idx("dash"), "t")}${edge(idx("bar"), "l")}
           <div class="er">${edge(idx("note"), "n")}${edge(idx("sess"), "s")}</div>
@@ -1583,58 +1775,63 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
 
       <div class="scene"><section id="tiling" class="ws tiling" tabindex="-1" aria-labelledby="tile-h">
         <canvas class="sky" data-sky=".35" aria-hidden="true"></canvas>
-        <div class="drift" data-drift="31" data-shapes="6" data-fade=".6" aria-hidden="true"></div><span class="numeral bl" aria-hidden="true">04</span>
-        <div class="lead"><h2 class="title" data-k="04 / 07" id="tile-h">Tiling, built in</h2>
-          <p class="cap rv">Windows arrange themselves as they open, with Hyprland's layouts and gaps. Choose a layout, then pick a window.</p>
-          <div class="seg3 rv" style="--rd:.5s" role="group" aria-label="Layout">${["Dwindle", "Master", "Scrolling"].map(l => `<button data-l="${l.toLowerCase()}" aria-pressed="false">${l}</button>`).join("")}</div>
-          <p class="small rv" style="--rd:.65s">Tiling stays off until you turn it on.</p></div>
-        <div class="tstage" role="group" aria-label="Tiled windows"><div class="tarea">${TILES.map(([name, text, c, sh], i) =>
-          `<button class="tw" style="--c:var(${c})"><span class="win" style="--c:var(${c});--rot:${110 + i * 23}s"><span class="tt"><b></b>${esc(name)}</span><span class="tx">${esc(text)}</span>${shapeSvg(sh, "tsh")}</span></button>`).join("")}</div></div>
-      </section></div>
-
-      <div class="scene"><section id="install" class="ws install flood-p" tabindex="-1" aria-labelledby="inst-h">
-        <div class="drift" data-drift="22" data-shapes="7" data-flood aria-hidden="true"></div><span class="numeral tr" aria-hidden="true">05</span>
-        <svg class="ipath" aria-hidden="true"></svg>
-        <div class="lead"><h2 class="title" data-k="05 / 07" id="inst-h">Three steps, no admin rights</h2></div>
-        <ol class="steps">
-          <li class="step"><div class="sn" data-in="350" style="--i:0;--rot:140s">${shapeSvg("cookie9")}<span aria-hidden="true">1</span></div>
-            <h3><span class="sr">Step 1: </span>Download</h3><p>Download the Windows x64 ZIP from GitHub, verify its SHA-256, and extract it.</p>${download}
-            <p data-release-info hidden style="overflow-wrap:anywhere">ZIP SHA-256: <code data-release-digest></code>. <a data-release-notes href="${REPO}/releases">Release notes and source archives</a>.</p></li>
-          <li class="step"><div class="sn" data-in="500" style="--i:1;--rot:120s">${shapeSvg("flower")}<span aria-hidden="true">2</span></div>
-            <h3><span class="sr">Step 2: </span>Run the installer</h3><p>Double-click <code>Install.cmd</code>, or run in PowerShell:</p>
-            <div class="cmd"><code>${INSTALL_CMD.split(" ").map(w => `<span>${esc(w)}</span>`).join(" ")}</code><button class="cpy" aria-live="polite">Copy</button></div></li>
-          <li class="step"><div class="sn" data-in="650" style="--i:2;--rot:160s">${shapeSvg("sunny")}<span aria-hidden="true">3</span></div>
-            <h3><span class="sr">Step 3: </span>Start Caelestia</h3><p>Open it from the Start menu. The bar appears on the left edge of your screen.</p></li>
-        </ol>
-        <div class="fine rv" style="--rd:.9s"><p>Tiling, taskbar hiding and start at sign-in stay off until you turn them on. Uninstalling restores your taskbar and keeps your settings.</p>
-          <p>Needs 64-bit Windows 11, PowerShell 7.4 or newer, and the Microsoft Visual C++ x64 Redistributable. Python is optional for dynamic wallpaper colours. See the <a href="${REPO}#install">installation instructions</a>.</p>
-          <p>Already installed? Check for the same release in Nexus under Settings &gt; Updates. The package is unsigned. If Windows policy blocks it, do not disable your protections.</p></div>
+        <div class="drift" data-drift="31" data-shapes="6" data-fade=".6" aria-hidden="true"></div><span class="numeral bl" aria-hidden="true">05</span>
+        <div class="lead"><h2 class="title" data-k="05 / 07" id="tile-h">Tiling, when you want it</h2>
+          <p class="cap rv">A native tiler places the apps you choose as they open, with gaps between them. Click a window to focus it.</p>
+          <div class="tnx rv" style="--rd:.5s" role="group" aria-label="Window management">
+            <p class="tnx-h" aria-hidden="true">${shapeSvg("gem")}Nexus &rsaquo; Window management</p>
+            <div class="tnx-r"><span>Tiling<small data-tl-note>Off until you turn it on</small></span><button class="tsw" role="switch" aria-checked="false" aria-label="Tiling"></button></div>
+            <div class="tnx-r lay"><span>Layout</span><div class="seg3" role="group" aria-label="Layout">${["Dwindle", "Master", "Scrolling"].map(l => `<button data-l="${l.toLowerCase()}" aria-pressed="false">${l}</button>`).join("")}</div><small class="tnx-n" data-lay-note></small></div>
+          </div>
+          <ul class="tfacts rv" style="--rd:.65s">
+            <li>Only the apps on your list are tiled. Everything else stays where it is.</li>
+            <li>An app that won't fit its tile floats, and a notification says why.</li>
+            <li>Shortcuts for moving between windows are a preset you can turn on.</li>
+          </ul></div>
+        <div class="tstage" role="group" aria-label="Tiled windows">
+          <div class="tbar" aria-hidden="true">${shapeSvg("cookie12", "tlogo")}<span class="wsp"><i></i><i></i><i></i></span><span class="clk">09<br>41</span></div>
+          <div class="tarea">${TILES.map(([name, k, c]) =>
+          `<button class="tw" style="--c:var(${c})" aria-label="${esc(name)}"><span class="win"><span class="tt"><b></b><em>${esc(name)}</em>${WCTL}</span><span class="wb k-${k}" aria-hidden="true">${winBody(k)}</span></span></button>`).join("")}</div>
+          <div class="tmap" aria-hidden="true">${TILES.map(() => "<i></i>").join("")}</div></div>
       </section></div>
 
       <div class="scene"><section id="build" class="ws build" tabindex="-1" aria-labelledby="build-h">
         ${buildHtml(d)}
       </section></div>
 
-      <div class="scene"><section id="credits" class="ws credits" tabindex="-1" aria-labelledby="cr-h">
+      <div class="scene"><section id="get" class="ws credits get" tabindex="-1" aria-labelledby="get-h">
         <canvas class="sky" data-sky="1" aria-hidden="true"></canvas>
         <div class="drift" data-drift="43" data-shapes="8" data-fade=".7" aria-hidden="true"></div>
         ${shapeSvg("cookie12", "shape big", 'data-in="80"')}
         <div class="who">
-          <h2 id="cr-h" class="rv" style="--rd:.2s">All the design is ${ext(UPSTREAM, "Caelestia")}'s, by soramanew and contributors. This port just brings it to Windows.</h2>
-          <dl class="roles">
-            <div class="rv" style="--rd:.5s"><dt>Windows backend</dt><dd>Our ${ext("https://github.com/KldsSeeGhosts/caelestia-quickshell-windows", "Windows Quickshell fork")}, built on nunreasonable's ${ext("https://github.com/nunreasonable/quickshell", "Windows Quickshell")} for ${ext("https://github.com/nunreasonable/ii-windows", "ii-windows")}, and outfoxxed's ${ext("https://quickshell.org", "Quickshell")}</dd></div>
-            <div class="rv" style="--rd:.62s"><dt>Shapes &amp; colours</dt><dd>${ext("https://github.com/soramanew/m3shapes", "m3shapes")} and ${ext("https://github.com/caelestia-dots/cli", "caelestia-cli")} by soramanew</dd></div>
-            <div class="rv" style="--rd:.74s"><dt>The port</dt><dd>KldsSeeGhosts, with AI agents I directed and reviewed</dd></div>
-          </dl>
-          <div class="cta rv" style="--rd:.9s">${download}<a class="btn ton" href="${UPSTREAM}" target="_blank" rel="noopener">Caelestia on GitHub<span class="sr"> (opens in a new tab)</span></a></div>
+          <h2 class="title fin" id="get-h">Try it on your desktop.</h2>
+          <p class="cap rv" style="--rd:.55s">Free and open source. It installs for your account without admin rights, and uninstalling puts your taskbar back.</p>
+          <div class="cta rv" style="--rd:.8s">${download}<a class="btn ton" href="${REPO}" target="_blank" rel="noopener">Source on GitHub<span class="sr"> (opens in a new tab)</span></a></div>
         </div>
-        <footer class="foot rv" style="--rd:1.2s">
-          <p>Caelestia and this port are free software under the GPL-3.0 licence.</p>
+        <div class="ibox rv" style="--rd:.65s">
+          <h3 class="ib-h">Install in three steps</h3>
+          <ol class="steps">
+            <li class="step"><div class="sn" data-in="350" style="--i:0;--rot:140s">${shapeSvg("cookie9")}<span aria-hidden="true">1</span></div>
+              <h3><span class="sr">Step 1: </span>Download</h3><p>Get the Windows x64 ZIP from the latest release, check its SHA-256 and extract it.</p>
+              <p data-release-info hidden style="overflow-wrap:anywhere">ZIP SHA-256: <code data-release-digest></code>. <a data-release-notes href="${REPO}/releases">Release notes and source archives</a>.</p></li>
+            <li class="step"><div class="sn" data-in="500" style="--i:1;--rot:120s">${shapeSvg("flower")}<span aria-hidden="true">2</span></div>
+              <h3><span class="sr">Step 2: </span>Run the installer</h3><p>Double-click <code>Install.cmd</code>, or run in PowerShell:</p>
+              <div class="cmd"><code>${INSTALL_CMD.split(" ").map(w => `<span>${esc(w)}</span>`).join(" ")}</code><button class="cpy" aria-live="polite">Copy</button></div></li>
+            <li class="step"><div class="sn" data-in="650" style="--i:2;--rot:160s">${shapeSvg("sunny")}<span aria-hidden="true">3</span></div>
+              <h3><span class="sr">Step 3: </span>Start Caelestia</h3><p>Open it from the Start menu and the bar appears on the left edge. Tiling, taskbar hiding and start at sign-in wait until you turn them on.</p></li>
+          </ol>
+          <div class="fine"><p>Needs 64-bit Windows 11, PowerShell 7.4 or newer and the Microsoft Visual C++ x64 Redistributable. Python is optional, for wallpaper colours. See the <a href="${REPO}#install">installation instructions</a>.</p>
+            <p>Already installed? Update in Nexus under Settings &gt; Updates. The package is unsigned: if Windows policy blocks it, don't turn off your protections.</p></div>
+        </div>
+        <footer class="foot rv" style="--rd:1.1s">
+          <p>An unofficial port by KldsSeeGhosts of ${ext(UPSTREAM, "Caelestia Shell")} by soramanew and contributors, on the Windows Quickshell backend from ${ext("https://github.com/nunreasonable/ii-windows", "ii-windows")} and ${ext("https://quickshell.org", "Quickshell")}. Free software under the GPL-3.0 licence.</p>
           <p class="sig"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="${SPARK}"/></svg>Caelestia, on Windows</p>
         </footer>
       </section></div>`;
     showRelease();
 
+    // one scroll stop per scene, so the last one can be reached
+    document.querySelector(".track").innerHTML = "<i></i>".repeat(SCN.length);
     // the bar's workspace shapes
     document.getElementById("spaces").innerHTML = SCN
       .map(([id, n], i) => `<a href="#${id}" aria-label="${n}" title="${n} (${i + 1})" aria-keyshortcuts="${i + 1}" aria-current="false" style="--i:${i}">${shapeSvg("circle")}</a>`).join("");
@@ -1652,9 +1849,10 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
     document.querySelectorAll("[data-drift]").forEach(driftOf);
     arm(document.getElementById("app"));
     fresh();
-    builders = [fitLedger, layoutGalaxy, layoutPath, () => skies.forEach(skySize)];
+    builders = [fitLedger, layoutGalaxy, () => skies.forEach(skySize)];
     skyScan();
-    ctl.intro = heroDemo(); ctl.run = runDemo(); ctl.edges = edgeMap(); ctl.tiling = tiler();
+    ctl.intro = heroDemo(); ctl.run = runDemo(); ctl.edges = edgeMap(); ctl.tiling = tiler(); ctl.build = galaxyCtl;
+    bentoFx();
     hoverShapes(); heroPointer();
     setHue(hue, false);
     setMode();
@@ -1719,11 +1917,67 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
     if (over() && tb) tb.hidden = true;
   }
   // One dot for each delegated agent, on a sunflower spiral. They fly out of the number that counts them.
+  /* Every delegated agent is a dot on one canvas. The dots fly out of the figure once, then the canvas
+     is left still and the whole picture turns in CSS, so nearly two thousand dots cost one layer. */
+  let gal = null;
+  const galStill = () => reduced.matches || phone.matches;
+  const GAL_FALL = ["#b8c3ff", "#f0c8e0", "#bfe3c6", "#ffd9a8"];
+  function galCols(g) {
+    const cs = getComputedStyle(g.cv);
+    return ["--primary", "--tertiary", "--quad", "--quin"].map((v, i) => {
+      const c = cs.getPropertyValue(v).trim();
+      g.ctx.fillStyle = "#010203"; if (c) g.ctx.fillStyle = c;
+      return c && g.ctx.fillStyle !== "#010203" ? c : GAL_FALL[i];
+    });
+  }
+  // t < 0 clears; otherwise draws the frame t ms into the fly-in, and says whether every dot has landed
+  function galaxyPaint(t) {
+    const g = gal; if (!g) return true;
+    const {ctx, P, G, n, dot, dpr, cols} = g;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, g.cv.width, g.cv.height);
+    if (t < 0) return false;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let done = true, cur = -1;
+    for (let j = 0; j < n; j++) {
+      const k = j * 6, s = t - P[k + 4];
+      if (s <= 0) { done = false; continue; }
+      const q = Math.min(1, s / 1700), e = 1 - (1 - q) ** 4, back = 1 - e;
+      if (q < 1) done = false;
+      if (G[j] !== cur) { cur = G[j]; ctx.fillStyle = cols[cur]; }
+      ctx.globalAlpha = Math.min(1, s / 300) * P[k + 5];
+      ctx.beginPath(); ctx.arc(P[k] + P[k + 2] * back, P[k + 1] + P[k + 3] * back, dot, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    return done;
+  }
+  // runs frames only while dots are flying or the colours are fading to a new wallpaper
+  function galaxyRun(fresh) {
+    const g = gal; if (!g) return;
+    if (fresh || g.t0 == null) g.t0 = galStill() ? -1e9 : performance.now();
+    g.cols = galCols(g);
+    if (g.raf) return;
+    const step = () => {
+      g.raf = 0; if (gal !== g || g.t0 == null) return;
+      const now = performance.now();
+      if (now < g.tint) g.cols = galCols(g);
+      if (!galaxyPaint(now - g.t0) || now < g.tint) g.raf = requestAnimationFrame(step);
+    };
+    step();
+  }
+  const galaxyTint = () => { if (gal && gal.t0 != null) { gal.tint = performance.now() + 1700; galaxyRun(false); } };
+  const galaxyCtl = {
+    set(on) {
+      const g = gal; if (!g) return;
+      if (on) galaxyRun(!galStill());
+      else if (!galStill()) { cancelAnimationFrame(g.raf); g.raf = 0; g.t0 = null; galaxyPaint(-1); }
+    },
+    sync() {}
+  };
   function layoutGalaxy() {
     const el = document.getElementById("galaxy"), n = agentsN;
     if (!el) return;
     const W = el.clientWidth, H = el.clientHeight;
-    if (!W || !H || !isNum(n) || n < 1) { el.innerHTML = ""; return; }
+    if (!W || !H || !isNum(n) || n < 1) { el.innerHTML = ""; gal = null; return; }
     const sec = el.closest(".ws"), src = sec.querySelector("[data-src]"), [sx, sy] = rel(el, sec);
     let ox = W / 2, oy = H / 2;
     if (src) { const [x, y] = rel(src, sec); ox = x + src.offsetWidth / 2 - sx; oy = y + src.offsetHeight / 2 - sy; }
@@ -1731,27 +1985,47 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
     const dot = Math.max(1.4, Math.min(6, R * Math.sqrt(Math.PI / n) * .46));
     // the spiral fills outwards, so each tool's agents form a ring whose area is its share
     const ends = []; groups.reduce((a, g) => (ends.push(a + g[1]), a + g[1]), 0);
-    let s = "";
-    for (let j = 0; j < n; j++) {
-      const rr = R * Math.sqrt((j + .5) / n), a = j * 2.39996, x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
-      s += `<circle class="d g${Math.max(0, ends.findIndex(e => j < e))}" cx="${f1(x)}" cy="${f1(y)}" r="${f1(dot)}" style="--fx:${(ox - x + (r0() - .5) * 40).toFixed(0)}px;--fy:${(oy - y + (r0() - .5) * 40).toFixed(0)}px;--dl:${(.3 + j / n * 1.3 + r0() * .15).toFixed(2)}s;--o:${(.5 + r0() * .5).toFixed(2)}"/>`;
+    const P = new Float32Array(n * 6), G = new Uint8Array(n);
+    for (let j = 0, gi = 0; j < n; j++) {
+      while (gi < ends.length - 1 && j >= ends[gi]) gi++;
+      const rr = R * Math.sqrt((j + .5) / n), a = j * 2.39996, x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a), k = j * 6;
+      P[k] = x; P[k + 1] = y; P[k + 2] = ox - x + (r0() - .5) * 40; P[k + 3] = oy - y + (r0() - .5) * 40;
+      P[k + 4] = (.3 + j / n * 1.3 + r0() * .15) * 1000; P[k + 5] = .5 + r0() * .5; G[j] = Math.min(3, gi);
     }
-    el.innerHTML = `<svg class="gx" viewBox="0 0 ${W} ${H}"><g class="sp" style="transform-origin:${f1(cx)}px ${f1(cy)}px">${s}</g></svg>`;
+    let cv = el.querySelector("canvas.gx");
+    if (!cv) { el.innerHTML = '<canvas class="gx" aria-hidden="true"></canvas>'; cv = el.firstElementChild; }
+    const dpr = Math.min(devicePixelRatio || 1, matchMedia("(pointer:coarse)").matches ? 1.5 : 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.transformOrigin = `${f1(cx)}px ${f1(cy)}px`;
+    const ctx = cv.getContext("2d"), old = gal;
+    if (old?.raf) cancelAnimationFrame(old.raf);
+    if (!ctx) { gal = null; return; }
+    gal = {cv, ctx, P, G, n, dot, dpr, cols: GAL_FALL, t0: null, raf: 0, tint: 0};
+    const on = sec.classList.contains("on");
+    if (on || galStill()) { gal.t0 = on && old?.t0 != null ? old.t0 : null; galaxyRun(false); }
+    else galaxyPaint(-1);
   }
 
-  // A line joins the three install steps, with a gentle wave between them.
-  function layoutPath() {
-    const sec = document.getElementById("install"), svg = sec?.querySelector(".ipath");
-    if (!svg) return;
-    const sn = [...sec.querySelectorAll(".sn")];
-    if (narrow.matches || sn.length < 2) { svg.innerHTML = ""; return; }
-    const W = sec.offsetWidth, H = sec.offsetHeight, amp = H * .06;
-    const P = sn.map(el => { const [x, y] = rel(el, sec); return [x + el.offsetWidth / 2, y + el.offsetHeight / 2]; });
-    const gap = P[1][0] - P[0][0], pts = [[P[0][0] - gap * .9, P[0][1] - amp]];
-    P.forEach((q, i) => { pts.push(q); if (i < P.length - 1) pts.push([(q[0] + P[i + 1][0]) / 2, q[1] + (i % 2 ? -amp : amp)]); });
-    pts.push([P.at(-1)[0] + gap * .9, P.at(-1)[1] + (P.length % 2 ? amp : -amp)]);
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.innerHTML = `<path pathLength="1" d="${openPath(pts)}"/>`;
+  /* The bento tiles lean towards a fine pointer, with a light that follows it. */
+  function bentoFx() {
+    const box = document.querySelector(".bento"); if (!box) return;
+    let raf = 0, ev = null;
+    const calm = b => { b.classList.remove("tl"); b.style.removeProperty("--rx"); b.style.removeProperty("--ry"); };
+    box.addEventListener("pointermove", e => {
+      if (!fine.matches || reduced.matches || narrow.matches) return;
+      ev = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const t = ev.target.closest?.(".bt");
+        box.querySelectorAll(".bt.tl").forEach(b => b !== t && calm(b));
+        if (!t) return;
+        const r = t.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        t.classList.add("tl");
+        t.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`); t.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        t.style.setProperty("--rx", `${((.5 - y) * 7).toFixed(2)}deg`); t.style.setProperty("--ry", `${((x - .5) * 9).toFixed(2)}deg`);
+      });
+    });
+    box.addEventListener("pointerleave", () => box.querySelectorAll(".bt.tl").forEach(calm));
   }
 
   const layout = () => builders.forEach(b => b());
@@ -2111,7 +2385,7 @@ html:not(.staged) .ws:not(.in) *{animation-play-state:paused!important}
       const pa = document.querySelector(sel); if (pa) setInterval(() => { if (shown(pa.closest(".ws"))) pa._m?.to(pick(BLOOM, pa._m.name)); }, ms);
     });
     // buttons and links click softly as they are pressed
-    app.addEventListener("pointerdown", e => { if (e.target.closest(".btn:not(.off),.seg,.pplay,.hold,.pmute,.seg3 button,.cpy")) Snd.sfx("click"); });
+    app.addEventListener("pointerdown", e => { if (e.target.closest(".btn:not(.off),.seg,.pplay,.hold,.pmute,.seg3 button,.tsw,.cpy")) Snd.sfx("click"); });
     // a click on the desktop throws out a handful of shapes
     app.addEventListener("pointerdown", e => {
       if (e.pointerType === "touch" || reduced.matches || e.button !== 0 || e.target.closest("a,button,.screen,.player,.escreen,.tstage,.galaxy,.cmd,p,h1,h2,h3,li,dd,dt")) return;
